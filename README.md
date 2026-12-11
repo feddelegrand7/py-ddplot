@@ -102,5 +102,5 @@ ddplot is also available for R: <https://github.com/feddelegrand7/ddplot>.
 
 ## License
 
-GPL (>= 3). D3 v6 and r2d3 are under the BSD 3-clause license (see
+MIT. D3 v6 and r2d3 are under the BSD 3-clause license (see
 `src/ddplot/lib/`).

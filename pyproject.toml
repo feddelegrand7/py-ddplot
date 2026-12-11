@@ -7,13 +7,13 @@ name = "ddplot"
 version = "1.0.0"
 description = "Interactive D3 charts from pandas data frames"
 readme = "README.md"
-license = { text = "GPL-3.0-or-later" }
+license = { text = "MIT" }
 authors = [{ name = "Mohamed El Fodil Ihaddaden" }]
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.21", "pandas>=1.3"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "License :: OSI Approved :: MIT License",
     "Framework :: Jupyter",
     "Topic :: Scientific/Engineering :: Visualization",
 ]
