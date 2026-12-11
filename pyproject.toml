@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddplot"
+version = "1.0.0"
+description = "Interactive D3 charts from pandas data frames"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Mohamed El Fodil Ihaddaden" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.21", "pandas>=1.3"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Framework :: Jupyter",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+[project.urls]
+Homepage = "https://github.com/feddelegrand7/py-ddplot"
+Source = "https://github.com/feddelegrand7/py-ddplot"
+Issues = "https://github.com/feddelegrand7/py-ddplot/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+render = ["playwright"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ddplot = ["js/*.js", "lib/*"]
