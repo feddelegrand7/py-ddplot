@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ddplot: D3 charts in one line of Python</title>
+<meta name="description" content="Interactive D3 charts from pandas data frames, one function per chart.">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1200px; padding: 72px 24px; background: #fff; color: #1a1a1a;
+  font: 17px/1.65 system-ui, sans-serif; }
+h1 { margin: 0 0 16px; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+p { margin: 0 0 56px; max-width: 68ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 3px; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
+:focus-visible { outline: 2px solid #4269d0; outline-offset: 2px; }
+
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.tile { display: flex; flex-direction: column; aspect-ratio: 1; overflow: hidden; border: 1px solid #e3e3e3;
+  border-radius: 6px; text-decoration: none; }
+.tile:hover { border-color: #1a1a1a; }
+.tile img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 8px 8px 0; }
+.tile span { padding: 6px 12px 10px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+dialog { width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0;
+  border: 0; border-radius: 8px; color: inherit; overflow: auto; }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 20px; }
+h2 { margin: 0; font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+button { padding: 6px 12px; border: 1px solid #d5d5d5; border-radius: 6px; background: #fff; color: inherit;
+  font: 14px/1.4 system-ui, sans-serif; cursor: pointer; }
+button:hover { border-color: #1a1a1a; }
+iframe { display: block; width: 100%; height: min(560px, 60dvh); border: 0; }
+.code { position: relative; background: #f6f6f6; }
+pre { margin: 0; padding: 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+.code button { position: absolute; top: 12px; right: 12px; }
+@media (max-width: 600px) { body { padding: 40px 16px; } .gallery { gap: 10px; grid-template-columns: 1fr 1fr; }
+  .tile span { font-size: 11px; padding: 4px 8px 8px; } }
+</style>
+</head>
+<body>
+<h1>ddplot</h1>
+<p>D3 is the JavaScript library that shaped data visualisation on the web: published in 2011, its paper won the
+<a href="https://ieeevis.org/year/2021/info/awards/test-of-time-awards">IEEE VIS Test of Time award</a> ten years
+later, and the <a href="https://github.com/d3/d3">project</a> has more than 110,000 stars on GitHub. It binds data
+directly to the elements of a page, so a plot can stay sharp at any size, respond to the mouse and move as the data
+changes. That freedom takes work: the script that draws ddplot’s bar chart is {{lines}} lines of D3.
+<a href="https://github.com/feddelegrand7/py-ddplot">ddplot</a> writes that part for you: pass a pandas data frame to
+one Python function, name your columns, and you get an interactive chart, in Jupyter or as a standalone HTML file.
+Click a plot to see it live, with its code.</p>
+
+<main class="gallery">
+{{tiles}}
+</main>
+
+<dialog aria-labelledby="name">
+<header><h2 id="name"></h2><button id="close">Close</button></header>
+<iframe title="Live chart"></iframe>
+<div class="code"><pre tabindex="0"><code></code></pre><button id="copy">Copy</button></div>
+</dialog>
+
+<script>
+const dialog = document.querySelector("dialog"), frame = dialog.querySelector("iframe");
+const code = dialog.querySelector("code"), copy = document.getElementById("copy");
+
+function open(tile) {
+  document.getElementById("name").textContent = tile.id;
+  code.textContent = tile.querySelector("template").content.textContent;
+  copy.textContent = "Copy";
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  // replace(), so that the frame adds nothing to the browser history
+  frame.contentWindow.location.replace(tile.href);
+}
+document.querySelector(".gallery").addEventListener("click", e => {
+  const tile = e.target.closest(".tile");
+  if (!tile || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  open(tile);
+});
+document.getElementById("close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => frame.contentWindow.location.replace("about:blank"));
+copy.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(code.textContent);
+  copy.textContent = "Copied";
+});
+</script>
+</body>
+</html>

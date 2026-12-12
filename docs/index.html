@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ddplot: D3 charts in one line of Python</title>
+<meta name="description" content="Interactive D3 charts from pandas data frames, one function per chart.">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1200px; padding: 72px 24px; background: #fff; color: #1a1a1a;
+  font: 17px/1.65 system-ui, sans-serif; }
+h1 { margin: 0 0 16px; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+p { margin: 0 0 56px; max-width: 68ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 3px; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; }
+:focus-visible { outline: 2px solid #4269d0; outline-offset: 2px; }
+
+.gallery { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.tile { display: flex; flex-direction: column; aspect-ratio: 1; overflow: hidden; border: 1px solid #e3e3e3;
+  border-radius: 6px; text-decoration: none; }
+.tile:hover { border-color: #1a1a1a; }
+.tile img { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 8px 8px 0; }
+.tile span { padding: 6px 12px 10px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+dialog { width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0;
+  border: 0; border-radius: 8px; color: inherit; overflow: auto; }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 20px; }
+h2 { margin: 0; font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+button { padding: 6px 12px; border: 1px solid #d5d5d5; border-radius: 6px; background: #fff; color: inherit;
+  font: 14px/1.4 system-ui, sans-serif; cursor: pointer; }
+button:hover { border-color: #1a1a1a; }
+iframe { display: block; width: 100%; height: min(560px, 60dvh); border: 0; }
+.code { position: relative; background: #f6f6f6; }
+pre { margin: 0; padding: 20px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+.code button { position: absolute; top: 12px; right: 12px; }
+@media (max-width: 600px) { body { padding: 40px 16px; } .gallery { gap: 10px; grid-template-columns: 1fr 1fr; }
+  .tile span { font-size: 11px; padding: 4px 8px 8px; } }
+</style>
+</head>
+<body>
+<h1>ddplot</h1>
+<p>D3 is the JavaScript library that shaped data visualisation on the web: published in 2011, its paper won the
+<a href="https://ieeevis.org/year/2021/info/awards/test-of-time-awards">IEEE VIS Test of Time award</a> ten years
+later, and the <a href="https://github.com/d3/d3">project</a> has more than 110,000 stars on GitHub. It binds data
+directly to the elements of a page, so a plot can stay sharp at any size, respond to the mouse and move as the data
+changes. That freedom takes work: the script that draws ddplot’s bar chart is 918 lines of D3.
+<a href="https://github.com/feddelegrand7/py-ddplot">ddplot</a> writes that part for you: pass a pandas data frame to
+one Python function, name your columns, and you get an interactive chart, in Jupyter or as a standalone HTML file.
+Click a plot to see it live, with its code.</p>
+
+<main class="gallery">
+<a class="tile" id="bar_chart" href="charts/bar_chart.html"><img src="thumbnails/bar_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>bar_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;fruit&quot;: [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Mango&quot;, &quot;Orange&quot;],
+    &quot;sales&quot;: [42, 58, 23, 35, 49],
+})
+ddplot.bar_chart(df, x=&quot;fruit&quot;, y=&quot;sales&quot;)</template></a>
+<a class="tile" id="horz_bar_chart" href="charts/horz_bar_chart.html"><img src="thumbnails/horz_bar_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>horz_bar_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;fruit&quot;: [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Mango&quot;, &quot;Orange&quot;],
+    &quot;sales&quot;: [42, 58, 23, 35, 49],
+})
+ddplot.horz_bar_chart(df, label=&quot;fruit&quot;, value=&quot;sales&quot;)</template></a>
+<a class="tile" id="lollipop_chart" href="charts/lollipop_chart.html"><img src="thumbnails/lollipop_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>lollipop_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;fruit&quot;: [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Mango&quot;, &quot;Orange&quot;],
+    &quot;sales&quot;: [42, 58, 23, 35, 49],
+})
+ddplot.lollipop_chart(df, x=&quot;fruit&quot;, y=&quot;sales&quot;)</template></a>
+<a class="tile" id="horz_lollipop" href="charts/horz_lollipop.html"><img src="thumbnails/horz_lollipop.jpg" alt="" width="520" height="520" loading="lazy"><span>horz_lollipop</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;fruit&quot;: [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Mango&quot;, &quot;Orange&quot;],
+    &quot;sales&quot;: [42, 58, 23, 35, 49],
+})
+ddplot.horz_lollipop(df, label=&quot;fruit&quot;, value=&quot;sales&quot;)</template></a>
+<a class="tile" id="line_chart" href="charts/line_chart.html"><img src="thumbnails/line_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>line_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv&quot;)
+ddplot.line_chart(df, x=&quot;Date&quot;, y=&quot;AAPL.Close&quot;)</template></a>
+<a class="tile" id="area_chart" href="charts/area_chart.html"><img src="thumbnails/area_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>area_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv&quot;)
+ddplot.area_chart(df, x=&quot;Date&quot;, y=&quot;AAPL.Close&quot;)</template></a>
+<a class="tile" id="area_band" href="charts/area_band.html"><img src="thumbnails/area_band.jpg" alt="" width="520" height="520" loading="lazy"><span>area_band</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv&quot;)
+ddplot.area_band(df, x=&quot;Date&quot;, y_lower=&quot;dn&quot;, y_upper=&quot;up&quot;)</template></a>
+<a class="tile" id="stacked_area_chart" href="charts/stacked_area_chart.html"><img src="thumbnails/stacked_area_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>stacked_area_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;year&quot;: [2020, 2021, 2022, 2023, 2024, 2025],
+    &quot;Web&quot;: [20, 28, 35, 41, 48, 60],
+    &quot;Mobile&quot;: [10, 18, 30, 44, 52, 58],
+    &quot;Desktop&quot;: [35, 33, 30, 26, 24, 20],
+})
+ddplot.stacked_area_chart(df, x=&quot;year&quot;)</template></a>
+<a class="tile" id="anim_line_chart" href="charts/anim_line_chart.html"><img src="thumbnails/anim_line_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>anim_line_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv&quot;)
+ddplot.anim_line_chart(df, x=&quot;Date&quot;, y=&quot;AAPL.Close&quot;)  # click the chart to start</template></a>
+<a class="tile" id="scatter_plot" href="charts/scatter_plot.html"><img src="thumbnails/scatter_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>scatter_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;)
+ddplot.scatter_plot(df, x=&quot;flipper_length_mm&quot;, y=&quot;body_mass_g&quot;, group=&quot;species&quot;)</template></a>
+<a class="tile" id="pie_chart" href="charts/pie_chart.html"><img src="thumbnails/pie_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>pie_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;fruit&quot;: [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Cherry&quot;, &quot;Mango&quot;, &quot;Orange&quot;],
+    &quot;sales&quot;: [42, 58, 23, 35, 49],
+})
+ddplot.pie_chart(df, label=&quot;fruit&quot;, value=&quot;sales&quot;)</template></a>
+<a class="tile" id="histogram" href="charts/histogram.html"><img src="thumbnails/histogram.jpg" alt="" width="520" height="520" loading="lazy"><span>histogram</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;)
+ddplot.histogram(df[&quot;body_mass_g&quot;])</template></a>
+<a class="tile" id="animated_histogram" href="charts/animated_histogram.html"><img src="thumbnails/animated_histogram.jpg" alt="" width="520" height="520" loading="lazy"><span>animated_histogram</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv&quot;)
+ddplot.animated_histogram(df[&quot;waiting&quot;])  # click the chart to start</template></a>
+<a class="tile" id="box_plot" href="charts/box_plot.html"><img src="thumbnails/box_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>box_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;)
+ddplot.box_plot(df, y=&quot;body_mass_g&quot;, group=&quot;species&quot;)</template></a>
+<a class="tile" id="violin_plot" href="charts/violin_plot.html"><img src="thumbnails/violin_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>violin_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;)
+ddplot.violin_plot(df, y=&quot;body_mass_g&quot;, group=&quot;species&quot;)</template></a>
+<a class="tile" id="density_plot" href="charts/density_plot.html"><img src="thumbnails/density_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>density_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;)
+ddplot.density_plot(df, x=&quot;flipper_length_mm&quot;, group=&quot;species&quot;)</template></a>
+<a class="tile" id="ridgeline_plot" href="charts/ridgeline_plot.html"><img src="thumbnails/ridgeline_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>ridgeline_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;)
+ddplot.ridgeline_plot(df, x=&quot;flipper_length_mm&quot;, group=&quot;species&quot;)</template></a>
+<a class="tile" id="beeswarm_plot" href="charts/beeswarm_plot.html"><img src="thumbnails/beeswarm_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>beeswarm_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv&quot;).dropna()
+ddplot.beeswarm_plot(df, x=&quot;body_mass_g&quot;, group=&quot;species&quot;)</template></a>
+<a class="tile" id="hexbin_plot" href="charts/hexbin_plot.html"><img src="thumbnails/hexbin_plot.jpg" alt="" width="520" height="520" loading="lazy"><span>hexbin_plot</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv&quot;)
+ddplot.hexbin_plot(df, x=&quot;duration&quot;, y=&quot;waiting&quot;)</template></a>
+<a class="tile" id="treemap_chart" href="charts/treemap_chart.html"><img src="thumbnails/treemap_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>treemap_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+df = df[df[&quot;year&quot;] == 2007]
+ddplot.treemap_chart(df, value=&quot;pop&quot;, label=&quot;country&quot;, group=&quot;continent&quot;)</template></a>
+<a class="tile" id="sunburst_chart" href="charts/sunburst_chart.html"><img src="thumbnails/sunburst_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>sunburst_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+df = df[df[&quot;year&quot;] == 2007]
+ddplot.sunburst_chart(df, levels=[&quot;continent&quot;, &quot;country&quot;], value=&quot;pop&quot;)</template></a>
+<a class="tile" id="circle_packing" href="charts/circle_packing.html"><img src="thumbnails/circle_packing.jpg" alt="" width="520" height="520" loading="lazy"><span>circle_packing</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+df = df[df[&quot;year&quot;] == 2007]
+ddplot.circle_packing(df, label=&quot;country&quot;, value=&quot;pop&quot;, group=&quot;continent&quot;)</template></a>
+<a class="tile" id="waffle_chart" href="charts/waffle_chart.html"><img src="thumbnails/waffle_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>waffle_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;source&quot;: [&quot;Solar&quot;, &quot;Wind&quot;, &quot;Hydro&quot;, &quot;Gas&quot;],
+    &quot;share&quot;: [30, 25, 15, 30],
+})
+ddplot.waffle_chart(df, category=&quot;source&quot;, value=&quot;share&quot;)</template></a>
+<a class="tile" id="mosaic_chart" href="charts/mosaic_chart.html"><img src="thumbnails/mosaic_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>mosaic_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv&quot;)
+ddplot.mosaic_chart(df, x=&quot;class&quot;, fill=&quot;alive&quot;)</template></a>
+<a class="tile" id="funnel_chart" href="charts/funnel_chart.html"><img src="thumbnails/funnel_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>funnel_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;stage&quot;: [&quot;Visits&quot;, &quot;Sign-ups&quot;, &quot;Trials&quot;, &quot;Customers&quot;],
+    &quot;users&quot;: [12000, 5400, 2100, 860],
+})
+ddplot.funnel_chart(df, stage=&quot;stage&quot;, value=&quot;users&quot;)</template></a>
+<a class="tile" id="waterfall_chart" href="charts/waterfall_chart.html"><img src="thumbnails/waterfall_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>waterfall_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;item&quot;: [&quot;Sales&quot;, &quot;Services&quot;, &quot;Salaries&quot;, &quot;Rent&quot;, &quot;Taxes&quot;],
+    &quot;amount&quot;: [500, 180, -290, -80, -60],
+})
+ddplot.waterfall_chart(df, x=&quot;item&quot;, y=&quot;amount&quot;)</template></a>
+<a class="tile" id="parliament_chart" href="charts/parliament_chart.html"><img src="thumbnails/parliament_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>parliament_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;party&quot;: [&quot;Left&quot;, &quot;Greens&quot;, &quot;Centre&quot;, &quot;Liberals&quot;, &quot;Right&quot;],
+    &quot;seats&quot;: [60, 45, 80, 35, 70],
+})
+ddplot.parliament_chart(df, &quot;party&quot;, &quot;seats&quot;)</template></a>
+<a class="tile" id="dumbbell_chart" href="charts/dumbbell_chart.html"><img src="thumbnails/dumbbell_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>dumbbell_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;team&quot;: [&quot;Design&quot;, &quot;Sales&quot;, &quot;Support&quot;, &quot;Product&quot;, &quot;Data&quot;],
+    &quot;before&quot;: [52, 61, 45, 58, 66],
+    &quot;after&quot;: [71, 68, 63, 74, 81],
+})
+ddplot.dumbbell_chart(df, x1=&quot;before&quot;, x2=&quot;after&quot;, y=&quot;team&quot;)</template></a>
+<a class="tile" id="slope_chart" href="charts/slope_chart.html"><img src="thumbnails/slope_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>slope_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;team&quot;: [&quot;Design&quot;, &quot;Sales&quot;, &quot;Support&quot;, &quot;Product&quot;, &quot;Data&quot;],
+    &quot;before&quot;: [52, 73, 45, 58, 66],
+    &quot;after&quot;: [71, 64, 56, 77, 84],
+})
+ddplot.slope_chart(df, start=&quot;before&quot;, end=&quot;after&quot;, group=&quot;team&quot;)</template></a>
+<a class="tile" id="bump_chart" href="charts/bump_chart.html"><img src="thumbnails/bump_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>bump_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/healthexp.csv&quot;)
+df = df[df[&quot;Year&quot;].isin([1980, 1990, 2000, 2010, 2020])]
+ddplot.bump_chart(df, x=&quot;Year&quot;, y=&quot;Life_Expectancy&quot;, group=&quot;Country&quot;)</template></a>
+<a class="tile" id="radar_chart" href="charts/radar_chart.html"><img src="thumbnails/radar_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>radar_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;player&quot;: [&quot;Ana&quot;, &quot;Ben&quot;],
+    &quot;Speed&quot;: [88, 65],
+    &quot;Power&quot;: [60, 90],
+    &quot;Skill&quot;: [82, 70],
+    &quot;Stamina&quot;: [75, 80],
+    &quot;Vision&quot;: [90, 58],
+})
+ddplot.radar_chart(df, group=&quot;player&quot;)</template></a>
+<a class="tile" id="radial_bar_chart" href="charts/radial_bar_chart.html"><img src="thumbnails/radial_bar_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>radial_bar_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;goal&quot;: [&quot;Move&quot;, &quot;Exercise&quot;, &quot;Stand&quot;, &quot;Sleep&quot;],
+    &quot;done&quot;: [85, 70, 55, 92],
+})
+ddplot.radial_bar_chart(df, label=&quot;goal&quot;, value=&quot;done&quot;)</template></a>
+<a class="tile" id="rose_chart" href="charts/rose_chart.html"><img src="thumbnails/rose_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>rose_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;month&quot;: [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;],
+    &quot;rain&quot;: [78, 62, 55, 48, 60, 35, 22, 30],
+})
+ddplot.rose_chart(df, category=&quot;month&quot;, value=&quot;rain&quot;)</template></a>
+<a class="tile" id="likert_chart" href="charts/likert_chart.html"><img src="thumbnails/likert_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>likert_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;question&quot;: [&quot;Easy to use&quot;] * 5 + [&quot;Good value&quot;] * 5 + [&quot;Would recommend&quot;] * 5,
+    &quot;answer&quot;: [&quot;Very bad&quot;, &quot;Bad&quot;, &quot;Neutral&quot;, &quot;Good&quot;, &quot;Very good&quot;] * 3,
+    &quot;n&quot;: [4, 8, 14, 40, 34, 10, 20, 25, 30, 15, 5, 9, 18, 33, 35],
+})
+ddplot.likert_chart(df, question=&quot;question&quot;, response=&quot;answer&quot;, value=&quot;n&quot;)</template></a>
+<a class="tile" id="bullet_chart" href="charts/bullet_chart.html"><img src="thumbnails/bullet_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>bullet_chart</span><template>import pandas as pd
+import ddplot
+
+ddplot.bullet_chart(value=270, ranges=[150, 225, 350], target=300)</template></a>
+<a class="tile" id="heatmap_chart" href="charts/heatmap_chart.html"><img src="thumbnails/heatmap_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>heatmap_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/flights.csv&quot;)
+ddplot.heatmap_chart(df, x=&quot;year&quot;, y=&quot;month&quot;, value=&quot;passengers&quot;)</template></a>
+<a class="tile" id="pulse_grid" href="charts/pulse_grid.html"><img src="thumbnails/pulse_grid.jpg" alt="" width="520" height="520" loading="lazy"><span>pulse_grid</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;day&quot;: [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;] * 3,
+    &quot;time&quot;: [&quot;Morning&quot;] * 4 + [&quot;Noon&quot;] * 4 + [&quot;Evening&quot;] * 4,
+    &quot;visits&quot;: [12, 18, 25, 20, 35, 42, 38, 47, 22, 15, 28, 33],
+})
+ddplot.pulse_grid(df, x=&quot;day&quot;, y=&quot;time&quot;, value=&quot;visits&quot;)</template></a>
+<a class="tile" id="calendar_heatmap" href="charts/calendar_heatmap.html"><img src="thumbnails/calendar_heatmap.jpg" alt="" width="520" height="520" loading="lazy"><span>calendar_heatmap</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv&quot;)
+ddplot.calendar_heatmap(df, date=&quot;Date&quot;, value=&quot;AAPL.Volume&quot;)</template></a>
+<a class="tile" id="candlestick_chart" href="charts/candlestick_chart.html"><img src="thumbnails/candlestick_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>candlestick_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv&quot;).tail(60)
+ddplot.candlestick_chart(df, &quot;Date&quot;, &quot;AAPL.Open&quot;, &quot;AAPL.High&quot;, &quot;AAPL.Low&quot;, &quot;AAPL.Close&quot;)</template></a>
+<a class="tile" id="gantt_chart" href="charts/gantt_chart.html"><img src="thumbnails/gantt_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>gantt_chart</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;task&quot;: [&quot;Research&quot;, &quot;Design&quot;, &quot;Build&quot;, &quot;Test&quot;, &quot;Launch&quot;],
+    &quot;start&quot;: [&quot;2026-01-05&quot;, &quot;2026-01-19&quot;, &quot;2026-02-02&quot;, &quot;2026-03-02&quot;, &quot;2026-03-23&quot;],
+    &quot;end&quot;: [&quot;2026-01-23&quot;, &quot;2026-02-06&quot;, &quot;2026-03-06&quot;, &quot;2026-03-20&quot;, &quot;2026-03-23&quot;],
+})
+ddplot.gantt_chart(df, task=&quot;task&quot;, start=&quot;start&quot;, end=&quot;end&quot;)</template></a>
+<a class="tile" id="streamgraph" href="charts/streamgraph.html"><img src="thumbnails/streamgraph.jpg" alt="" width="520" height="520" loading="lazy"><span>streamgraph</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/healthexp.csv&quot;)
+ddplot.streamgraph(df, x=&quot;Year&quot;, group=&quot;Country&quot;, value=&quot;Spending_USD&quot;)</template></a>
+<a class="tile" id="sankey_diagram" href="charts/sankey_diagram.html"><img src="thumbnails/sankey_diagram.jpg" alt="" width="520" height="520" loading="lazy"><span>sankey_diagram</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;source&quot;: [&quot;Salary&quot;, &quot;Freelance&quot;, &quot;Budget&quot;, &quot;Budget&quot;, &quot;Budget&quot;, &quot;Budget&quot;],
+    &quot;target&quot;: [&quot;Budget&quot;, &quot;Budget&quot;, &quot;Rent&quot;, &quot;Food&quot;, &quot;Travel&quot;, &quot;Savings&quot;],
+    &quot;amount&quot;: [3000, 800, 1400, 900, 500, 1000],
+})
+ddplot.sankey_diagram(df, source=&quot;source&quot;, target=&quot;target&quot;, value=&quot;amount&quot;)</template></a>
+<a class="tile" id="chord_diagram" href="charts/chord_diagram.html"><img src="thumbnails/chord_diagram.jpg" alt="" width="520" height="520" loading="lazy"><span>chord_diagram</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;from&quot;: [&quot;Asia&quot;, &quot;Asia&quot;, &quot;Europe&quot;, &quot;Europe&quot;, &quot;Africa&quot;, &quot;Africa&quot;, &quot;America&quot;],
+    &quot;to&quot;: [&quot;Europe&quot;, &quot;America&quot;, &quot;America&quot;, &quot;Asia&quot;, &quot;Europe&quot;, &quot;Asia&quot;, &quot;Europe&quot;],
+    &quot;value&quot;: [30, 40, 18, 12, 25, 10, 8],
+})
+ddplot.chord_diagram(df)</template></a>
+<a class="tile" id="network_graph" href="charts/network_graph.html"><img src="thumbnails/network_graph.jpg" alt="" width="520" height="520" loading="lazy"><span>network_graph</span><template>import pandas as pd
+import ddplot
+
+df = pd.DataFrame({
+    &quot;person&quot;: [&quot;Ana&quot;, &quot;Ana&quot;, &quot;Ana&quot;, &quot;Ben&quot;, &quot;Chloe&quot;, &quot;Dev&quot;, &quot;Dev&quot;, &quot;Eve&quot;, &quot;Farid&quot;, &quot;Gus&quot;],
+    &quot;friend&quot;: [&quot;Ben&quot;, &quot;Chloe&quot;, &quot;Dev&quot;, &quot;Chloe&quot;, &quot;Dev&quot;, &quot;Eve&quot;, &quot;Farid&quot;, &quot;Farid&quot;, &quot;Gus&quot;, &quot;Hana&quot;],
+})
+ddplot.network_graph(df, from_=&quot;person&quot;, to=&quot;friend&quot;)</template></a>
+<a class="tile" id="bar_chart_race" href="charts/bar_chart_race.html"><img src="thumbnails/bar_chart_race.jpg" alt="" width="520" height="520" loading="lazy"><span>bar_chart_race</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/healthexp.csv&quot;)
+ddplot.bar_chart_race(df, x=&quot;Spending_USD&quot;, y=&quot;Country&quot;, time=&quot;Year&quot;)</template></a>
+<a class="tile" id="line_race" href="charts/line_race.html"><img src="thumbnails/line_race.jpg" alt="" width="520" height="520" loading="lazy"><span>line_race</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/healthexp.csv&quot;)
+ddplot.line_race(df, x=&quot;Year&quot;, y=&quot;Life_Expectancy&quot;, group=&quot;Country&quot;)</template></a>
+<a class="tile" id="bubble_race" href="charts/bubble_race.html"><img src="thumbnails/bubble_race.jpg" alt="" width="520" height="520" loading="lazy"><span>bubble_race</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+ddplot.bubble_race(df, x=&quot;gdpPercap&quot;, y=&quot;lifeExp&quot;, id=&quot;country&quot;, time=&quot;year&quot;, size=&quot;pop&quot;, group=&quot;continent&quot;, x_scale=&quot;log&quot;)</template></a>
+<a class="tile" id="radial_bar_race" href="charts/radial_bar_race.html"><img src="thumbnails/radial_bar_race.jpg" alt="" width="520" height="520" loading="lazy"><span>radial_bar_race</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+ddplot.radial_bar_race(df, label=&quot;country&quot;, value=&quot;pop&quot;, time=&quot;year&quot;)</template></a>
+<a class="tile" id="treemap_race" href="charts/treemap_race.html"><img src="thumbnails/treemap_race.jpg" alt="" width="520" height="520" loading="lazy"><span>treemap_race</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+ddplot.treemap_race(df, label=&quot;country&quot;, value=&quot;pop&quot;, time=&quot;year&quot;, group=&quot;continent&quot;)</template></a>
+<a class="tile" id="donut_race" href="charts/donut_race.html"><img src="thumbnails/donut_race.jpg" alt="" width="520" height="520" loading="lazy"><span>donut_race</span><template>import pandas as pd
+import ddplot
+
+df = pd.read_csv(&quot;https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv&quot;)
+ddplot.donut_race(df, label=&quot;continent&quot;, value=&quot;pop&quot;, time=&quot;year&quot;)</template></a>
+<a class="tile" id="gauge_chart" href="charts/gauge_chart.html"><img src="thumbnails/gauge_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>gauge_chart</span><template>import pandas as pd
+import ddplot
+
+ddplot.gauge_chart(72)</template></a>
+<a class="tile" id="liquid_chart" href="charts/liquid_chart.html"><img src="thumbnails/liquid_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>liquid_chart</span><template>import pandas as pd
+import ddplot
+
+ddplot.liquid_chart(0.55)</template></a>
+<a class="tile" id="heart_fill" href="charts/heart_fill.html"><img src="thumbnails/heart_fill.jpg" alt="" width="520" height="520" loading="lazy"><span>heart_fill</span><template>import pandas as pd
+import ddplot
+
+ddplot.heart_fill(0.7)</template></a>
+<a class="tile" id="glass_fill" href="charts/glass_fill.html"><img src="thumbnails/glass_fill.jpg" alt="" width="520" height="520" loading="lazy"><span>glass_fill</span><template>import pandas as pd
+import ddplot
+
+ddplot.glass_fill(0.75)</template></a>
+<a class="tile" id="plant_growth" href="charts/plant_growth.html"><img src="thumbnails/plant_growth.jpg" alt="" width="520" height="520" loading="lazy"><span>plant_growth</span><template>import pandas as pd
+import ddplot
+
+ddplot.plant_growth(0.8)</template></a>
+<a class="tile" id="flame" href="charts/flame.html"><img src="thumbnails/flame.jpg" alt="" width="520" height="520" loading="lazy"><span>flame</span><template>import pandas as pd
+import ddplot
+
+ddplot.flame(60)</template></a>
+<a class="tile" id="flower" href="charts/flower.html"><img src="thumbnails/flower.jpg" alt="" width="520" height="520" loading="lazy"><span>flower</span><template>import pandas as pd
+import ddplot
+
+ddplot.flower()</template></a>
+<a class="tile" id="hair_growth" href="charts/hair_growth.html"><img src="thumbnails/hair_growth.jpg" alt="" width="520" height="520" loading="lazy"><span>hair_growth</span><template>import pandas as pd
+import ddplot
+
+ddplot.hair_growth(0.7)</template></a>
+<a class="tile" id="nose_growth" href="charts/nose_growth.html"><img src="thumbnails/nose_growth.jpg" alt="" width="520" height="520" loading="lazy"><span>nose_growth</span><template>import pandas as pd
+import ddplot
+
+ddplot.nose_growth(0.6)</template></a>
+<a class="tile" id="muscle_growth" href="charts/muscle_growth.html"><img src="thumbnails/muscle_growth.jpg" alt="" width="520" height="520" loading="lazy"><span>muscle_growth</span><template>import pandas as pd
+import ddplot
+
+ddplot.muscle_growth(0.8)</template></a>
+<a class="tile" id="create_flag" href="charts/create_flag.html"><img src="thumbnails/create_flag.jpg" alt="" width="520" height="520" loading="lazy"><span>create_flag</span><template>import pandas as pd
+import ddplot
+
+ddplot.create_flag(&quot;algeria&quot;)</template></a>
+</main>
+
+<dialog aria-labelledby="name">
+<header><h2 id="name"></h2><button id="close">Close</button></header>
+<iframe title="Live chart"></iframe>
+<div class="code"><pre tabindex="0"><code></code></pre><button id="copy">Copy</button></div>
+</dialog>
+
+<script>
+const dialog = document.querySelector("dialog"), frame = dialog.querySelector("iframe");
+const code = dialog.querySelector("code"), copy = document.getElementById("copy");
+
+function open(tile) {
+  document.getElementById("name").textContent = tile.id;
+  code.textContent = tile.querySelector("template").content.textContent;
+  copy.textContent = "Copy";
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  // replace(), so that the frame adds nothing to the browser history
+  frame.contentWindow.location.replace(tile.href);
+}
+document.querySelector(".gallery").addEventListener("click", e => {
+  const tile = e.target.closest(".tile");
+  if (!tile || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  open(tile);
+});
+document.getElementById("close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => frame.contentWindow.location.replace("about:blank"));
+copy.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(code.textContent);
+  copy.textContent = "Copied";
+});
+</script>
+</body>
+</html>
