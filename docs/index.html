@@ -20,7 +20,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding-block: 64px; }
 h1 { margin: 0 0 20px; font-size: clamp(56px, 8vw, 100px); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; }
-.hero p { margin: 0 0 28px; font-size: 20px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.hero p { margin: 0 0 28px; font-size: 24px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.install { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 8px 8px 8px 18px; border-radius: 10px; background: #fff; }
+.install code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 14px/1.6 var(--mono); }
+.install button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 15px; font-weight: 500; }
+.install button:hover { border-color: var(--ink); }
 .github { display: inline-block; padding: 11px 22px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
 .github:hover { background: var(--blue); }
 .live { height: 460px; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px -18px rgb(23 33 61 / 0.28); }
@@ -61,7 +65,7 @@ pre i { font-style: normal; }
 @media (max-width: 860px) {
   .wrap { padding: 0 16px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 40px 28px; }
-  .hero p { font-size: 18px; }
+  .hero p { font-size: 20px; }
   .live { height: 400px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; }
 }
@@ -78,8 +82,8 @@ pre i { font-style: normal; }
 <section class="hero wrap">
 <div>
 <h1>ddplot</h1>
-<p>D3 scales from a simple bar chart to the interactive graphics of The New York Times, and it’s great for plots that move
-and react to your mouse. ddplot hides the complexity for you: one data frame, one Python function, and you have your plot.</p>
+<p>D3 graphics with a simple Python API</p>
+<div class="install"><code id="command">pip install git+https://github.com/feddelegrand7/py-ddplot</code><button id="copy-install">Copy</button></div>
 <a class="github" href="https://github.com/feddelegrand7/py-ddplot">View on GitHub</a>
 </div>
 <div class="live"><iframe src="charts/bubble_race.html" title="Bubble race: life expectancy and income by country, 1952 to 2007"></iframe></div>
@@ -514,10 +518,12 @@ $("next").addEventListener("click", () => move(1));
 $("close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 dialog.addEventListener("close", () => frame.contentWindow.location.replace("about:blank"));
-$("copy").addEventListener("click", async () => {
-  await navigator.clipboard.writeText(code.textContent);
-  $("copy").textContent = "Copied";
-});
+for (const [button, source] of [[$("copy"), code], [$("copy-install"), $("command")]]) {
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(source.textContent);
+    button.textContent = "Copied";
+  });
+}
 </script>
 </body>
 </html>
