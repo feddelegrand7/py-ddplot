@@ -77,7 +77,7 @@ if TYPE_CHECKING:  # for IDEs and type checkers; at run time they load lazily
     from .charts.waffle_chart import waffle_chart as waffle_chart
     from .charts.waterfall_chart import waterfall_chart as waterfall_chart
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # function -> module of ddplot.charts
 _FUNCTIONS = {

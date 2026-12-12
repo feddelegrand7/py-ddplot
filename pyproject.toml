@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ddplot"
-version = "1.0.0"
+version = "1.0.1"
 description = "Interactive D3 charts from pandas data frames"
 readme = "README.md"
 license = { text = "MIT" }
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/feddelegrand7/py-ddplot"
+Homepage = "https://feddelegrand7.github.io/py-ddplot/"
 Source = "https://github.com/feddelegrand7/py-ddplot"
 Issues = "https://github.com/feddelegrand7/py-ddplot/issues"
 
