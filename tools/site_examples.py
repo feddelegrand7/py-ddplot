@@ -1,10 +1,13 @@
 """The charts of the website gallery, one cell per function.
 
 ``build_site.py`` runs each ``# %% name`` cell and shows its code as written,
-below the imports. The last expression of a cell is the chart.
+below the imports. The last expression of a cell is the chart. ``# === Name``
+lines start a category of the gallery.
 """
 import pandas as pd
 import ddplot
+
+# === Basics
 
 # %% bar_chart
 df = pd.DataFrame({
@@ -78,6 +81,8 @@ ddplot.histogram(df["body_mass_g"])
 df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv")
 ddplot.animated_histogram(df["waiting"])  # click the chart to start
 
+# === Distributions
+
 # %% box_plot
 df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv")
 ddplot.box_plot(df, y="body_mass_g", group="species")
@@ -101,6 +106,8 @@ ddplot.beeswarm_plot(df, x="body_mass_g", group="species")
 # %% hexbin_plot
 df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/geyser.csv")
 ddplot.hexbin_plot(df, x="duration", y="waiting")
+
+# === Proportions
 
 # %% treemap_chart
 df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
@@ -148,6 +155,8 @@ df = pd.DataFrame({
     "seats": [60, 45, 80, 35, 70],
 })
 ddplot.parliament_chart(df, "party", "seats")
+
+# === Comparisons
 
 # %% dumbbell_chart
 df = pd.DataFrame({
@@ -218,6 +227,8 @@ df = pd.DataFrame({
 })
 ddplot.pulse_grid(df, x="day", y="time", value="visits")
 
+# === Time
+
 # %% calendar_heatmap
 df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/finance-charts-apple.csv")
 ddplot.calendar_heatmap(df, date="Date", value="AAPL.Volume")
@@ -237,6 +248,8 @@ ddplot.gantt_chart(df, task="task", start="start", end="end")
 # %% streamgraph
 df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/healthexp.csv")
 ddplot.streamgraph(df, x="Year", group="Country", value="Spending_USD")
+
+# === Flows
 
 # %% sankey_diagram
 df = pd.DataFrame({
@@ -261,6 +274,8 @@ df = pd.DataFrame({
 })
 ddplot.network_graph(df, from_="person", to="friend")
 
+# === Races
+
 # %% bar_chart_race
 df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/healthexp.csv")
 ddplot.bar_chart_race(df, x="Spending_USD", y="Country", time="Year")
@@ -284,6 +299,8 @@ ddplot.treemap_race(df, label="country", value="pop", time="year", group="contin
 # %% donut_race
 df = pd.read_csv("https://raw.githubusercontent.com/plotly/datasets/master/gapminderDataFiveYear.csv")
 ddplot.donut_race(df, label="continent", value="pop", time="year")
+
+# === Gauges and fun
 
 # %% gauge_chart
 ddplot.gauge_chart(72)

@@ -26,7 +26,6 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 import pandas as pd  # noqa: E402
 
 import ddplot  # noqa: E402
-from ddplot._widget import _asset  # noqa: E402
 
 IMPORTS = "import pandas as pd\nimport ddplot\n\n"
 # Time given to a chart to finish its entrance before its thumbnail is taken.
@@ -37,15 +36,30 @@ SETTLE_LONG = {"anim_line_chart": 4700, "animated_histogram": 7000, "bar_chart_r
 CLICK_TO_START = {"anim_line_chart", "animated_histogram"}
 
 
-def examples() -> dict[str, str]:
-    """The code of each chart, by function name."""
+def examples() -> tuple[dict[str, str], dict[str, str]]:
+    """The code and the category of each chart, by function name."""
     with open(os.path.join(HERE, "site_examples.py"), encoding="utf-8") as fh:
-        parts = re.split(r"^# %% (\w+)\n", fh.read(), flags=re.M)[1:]
-    cells = {name: code.strip() for name, code in zip(parts[::2], parts[1::2])}
+        parts = re.split(r"^# (===|%%) (.+)\n", fh.read(), flags=re.M)[1:]
+    cells, categories, category = {}, {}, ""
+    for kind, name, code in zip(parts[::3], parts[1::3], parts[2::3]):
+        if kind == "===":
+            category = name
+        else:
+            cells[name], categories[name] = code.strip(), category
     charts = set(ddplot.__all__) - {"Widget", "flag_countries"}
     if set(cells) != charts:
         raise SystemExit("site_examples.py and ddplot differ: %s" % sorted(set(cells) ^ charts))
-    return cells
+    return cells, categories
+
+
+def highlight(code: str) -> str:
+    """Python code as HTML, with strings, comments, numbers and calls marked."""
+    token = re.compile(r'(?P<s>"[^"]*")|(?P<c>#.*)|(?P<k>\b(?:import|as)\b)|(?P<f>(?<=ddplot\.)\w+)|(?P<n>\b\d[\d.]*\b)')
+    out, end = [], 0
+    for m in token.finditer(code):
+        out += [html.escape(code[end:m.start()]), '<i class="%s">%s</i>' % (m.lastgroup, html.escape(m.group()))]
+        end = m.end()
+    return "".join(out) + html.escape(code[end:])
 
 
 def run(code: str) -> ddplot.Widget:
@@ -104,21 +118,26 @@ def build_thumbnails(cells: dict[str, str]) -> None:
         browser.close()
 
 
-def build_index(cells: dict[str, str]) -> None:
+def build_index(cells: dict[str, str], categories: dict[str, str]) -> None:
+    names = list(dict.fromkeys(categories.values()))
+    chips = "\n".join(
+        '<button class="chip c%d" data-category="%d" aria-pressed="false">%s</button>' % (i, i, html.escape(name))
+        for i, name in enumerate(names)
+    )
     tiles = "\n".join(
-        '<a class="tile" id="{0}" href="charts/{0}.html">'
+        '<a class="tile c{2}" id="{0}" href="charts/{0}.html" data-category="{2}">'
         '<img src="thumbnails/{0}.jpg" alt="" width="520" height="520" loading="lazy">'
-        "<span>{0}</span><template>{1}</template></a>".format(name, html.escape(IMPORTS + code))
+        "<span>{0}</span><template>{1}</template></a>".format(
+            name, highlight(IMPORTS + code), names.index(categories[name]))
         for name, code in cells.items()
     )
     with open(os.path.join(HERE, "site_template.html"), encoding="utf-8") as fh:
         page = fh.read()
-    page = page.replace("{{lines}}", str(len(_asset("js", "barchart.js").splitlines())))
-    write("index.html", page.replace("{{tiles}}", tiles))
+    write("index.html", page.replace("{{chips}}", chips).replace("{{tiles}}", tiles))
 
 
 def main(argv: list[str]) -> None:
-    cells = examples()
+    cells, categories = examples()
     shots = "--no-shots" not in argv
     for folder in ["charts"] + ["thumbnails"] * shots:
         shutil.rmtree(os.path.join(DOCS, folder), ignore_errors=True)
@@ -127,7 +146,7 @@ def main(argv: list[str]) -> None:
     build_charts(cells)
     if shots:
         build_thumbnails(cells)
-    build_index(cells)
+    build_index(cells, categories)
 
 
 if __name__ == "__main__":
