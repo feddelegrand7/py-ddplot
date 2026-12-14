@@ -301,9 +301,19 @@ def _flag_lookup(country_name):
     if key in _FLAG_UNAVAILABLE:
         raise ValueError("The flag of Israel is not available in ddplot.")
     rows, keys = _flag_table()
+    row, hint = _flag_match(key, rows, keys)
+    if row is not None:
+        return row
+    raise ValueError('Unknown country "' + country_name + '".' + hint
+                     + " See flag_countries() for the list of countries.")
+
+
+def _flag_match(key, rows, keys):
+    """(row, hint): the row that ``key`` belongs to or, failing that, None and
+    a hint with the closest names."""
     hits = [i for i, k in enumerate(keys) if key in k]
     if len(hits) == 1:
-        return rows[hits[0]]
+        return rows[hits[0]], ""
     all_keys = [k for ks in keys for k in ks]
     owner = [i for i, ks in enumerate(keys) for _ in ks]
     # agrep(key, all_keys, max.distance = 0.15): a fraction of the pattern length
@@ -314,8 +324,7 @@ def _flag_lookup(country_name):
     hint = ""
     if near:
         hint = " Did you mean " + ", ".join('"' + rows[i]["name"] + '"' for i in near[:3]) + "?"
-    raise ValueError('Unknown country "' + country_name + '".' + hint
-                     + " See flag_countries() for the list of countries.")
+    return None, hint
 
 
 def create_flag(
@@ -437,6 +446,40 @@ def create_flag(
     if country_name is MISSING:
         raise ValueError("'country_name' is missing: give a country, such as create_flag(\"algeria\")")
     country = _flag_lookup(country_name)
+    return _flag_widget(
+        "create_flag",
+        scripts=["flagdata.js"],
+        code=country["iso2"].lower(),
+        label=country["name"],
+        clicked={"country": country["name"], "iso2": country["iso2"], "iso3": country["iso3"]},
+        flag_width=flag_width,
+        wave=wave,
+        wave_strength=wave_strength,
+        wave_speed=wave_speed,
+        pole=pole,
+        pole_color=pole_color,
+        border_color=border_color,
+        border_width=border_width,
+        corner_radius=corner_radius,
+        shadow=shadow,
+        show_title=show_title,
+        title_text=title_text,
+        title_color=title_color,
+        title_font_size=title_font_size,
+        font=font,
+        animate=animate,
+        bg_col=bg_col,
+        width=width,
+        height=height,
+    )
+
+
+def _flag_widget(fun, scripts, code, label, clicked, flag_width, wave, wave_strength, wave_speed,
+                 pole, pole_color, border_color, border_width, corner_radius, shadow, show_title,
+                 title_text, title_color, title_font_size, font, animate, bg_col, width, height) -> Widget:
+    """The widget behind create_flag() and create_bundesland_flag(). ``scripts``
+    are the files that define the drawing ``code``, ``label`` is the default
+    caption and ``clicked`` is what Shiny receives when the flag is clicked."""
     font = play_font(font)
 
     def flag_number(x, name, lo=0):
@@ -447,18 +490,17 @@ def create_flag(
     show_title = play_flag(show_title, "show_title")
     if title_text is not None and not isinstance(title_text, str):
         raise ValueError("'title_text' must be a single string")
-    title = None if not show_title else (country["name"] if title_text is None else title_text)
+    title = None if not show_title else (label if title_text is None else title_text)
     return Widget(
         data=None,
-        scripts=ddplot_script(["playkit.js", "flagdata.js", "flag.js"]),
+        scripts=ddplot_script(["playkit.js"] + scripts + ["flag.js"]),
         width=width,
         height=height,
-        name="create_flag",
+        name=fun,
         options={
-            "code": country["iso2"].lower(),
-            "name": country["name"],
-            "iso2": country["iso2"],
-            "iso3": country["iso3"],
+            "code": code,
+            "name": label,
+            "clicked": clicked,
             "flagWidth": play_size(flag_width, "flag_width"),
             "wave": play_flag(wave, "wave"),
             "waveStrength": flag_number(wave_strength, "wave_strength"),

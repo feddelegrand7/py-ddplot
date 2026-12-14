@@ -43,7 +43,7 @@ ddplot needs `numpy` and `pandas`.
 | Flows and networks | `sankey_diagram`, `chord_diagram`, `network_graph` |
 | Animated races | `bar_chart_race`, `line_race`, `bubble_race`, `radial_bar_race`, `treemap_race`, `donut_race` |
 | A single value | `gauge_chart`, `liquid_chart`, `heart_fill`, `glass_fill`, `plant_growth`, `flame`, `flower`, `hair_growth`, `nose_growth`, `muscle_growth` |
-| Flags | `create_flag`, `flag_countries` |
+| Flags | `create_flag`, `flag_countries`, `create_bundesland_flag`, `flag_bundeslaender` |
 
 Every function is documented: `help(ddplot.scatter_plot)`.
 

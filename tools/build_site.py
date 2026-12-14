@@ -46,7 +46,7 @@ def examples() -> tuple[dict[str, str], dict[str, str]]:
             category = name
         else:
             cells[name], categories[name] = code.strip(), category
-    charts = set(ddplot.__all__) - {"Widget", "flag_countries"}
+    charts = set(ddplot.__all__) - {"Widget", "flag_countries", "flag_bundeslaender"}
     if set(cells) != charts:
         raise SystemExit("site_examples.py and ddplot differ: %s" % sorted(set(cells) ^ charts))
     return cells, categories

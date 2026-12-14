@@ -334,3 +334,6 @@ ddplot.muscle_growth(0.8)
 
 # %% create_flag
 ddplot.create_flag("algeria")
+
+# %% create_bundesland_flag
+ddplot.create_bundesland_flag("Hamburg")
