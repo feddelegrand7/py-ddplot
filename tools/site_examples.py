@@ -131,6 +131,17 @@ df = pd.DataFrame({
 })
 ddplot.waffle_chart(df, category="source", value="share")
 
+# %% crowd_chart
+import numpy as np
+rng = np.random.default_rng(7)
+df = pd.DataFrame({
+    "role": rng.choice(["Engineering", "Design", "Sales", "Support"], 48),
+    "age": pd.Categorical(rng.choice(["20s", "30s", "40s", "50+"], 48),
+                          categories=["20s", "30s", "40s", "50+"]),
+    "site": rng.choice(["Office", "Remote", "Hybrid"], 48),
+})
+ddplot.crowd_chart(df, groups={"Role": "role", "Age": "age", "Site": "site"})
+
 # %% mosaic_chart
 df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv")
 ddplot.mosaic_chart(df, x="class", fill="alive")

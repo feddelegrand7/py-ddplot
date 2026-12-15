@@ -243,6 +243,18 @@ df = pd.DataFrame({
     <i class="s">&quot;share&quot;</i>: [<i class="n">30</i>, <i class="n">25</i>, <i class="n">15</i>, <i class="n">30</i>],
 })
 ddplot.<i class="f">waffle_chart</i>(df, category=<i class="s">&quot;source&quot;</i>, value=<i class="s">&quot;share&quot;</i>)</template></a>
+<a class="tile c2" id="crowd_chart" href="charts/crowd_chart.html" data-category="2"><img src="thumbnails/crowd_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>crowd_chart</span><template><i class="k">import</i> pandas <i class="k">as</i> pd
+<i class="k">import</i> ddplot
+
+<i class="k">import</i> numpy <i class="k">as</i> np
+rng = np.random.default_rng(<i class="n">7</i>)
+df = pd.DataFrame({
+    <i class="s">&quot;role&quot;</i>: rng.choice([<i class="s">&quot;Engineering&quot;</i>, <i class="s">&quot;Design&quot;</i>, <i class="s">&quot;Sales&quot;</i>, <i class="s">&quot;Support&quot;</i>], <i class="n">48</i>),
+    <i class="s">&quot;age&quot;</i>: pd.Categorical(rng.choice([<i class="s">&quot;20s&quot;</i>, <i class="s">&quot;30s&quot;</i>, <i class="s">&quot;40s&quot;</i>, <i class="s">&quot;50+&quot;</i>], <i class="n">48</i>),
+                          categories=[<i class="s">&quot;20s&quot;</i>, <i class="s">&quot;30s&quot;</i>, <i class="s">&quot;40s&quot;</i>, <i class="s">&quot;50+&quot;</i>]),
+    <i class="s">&quot;site&quot;</i>: rng.choice([<i class="s">&quot;Office&quot;</i>, <i class="s">&quot;Remote&quot;</i>, <i class="s">&quot;Hybrid&quot;</i>], <i class="n">48</i>),
+})
+ddplot.<i class="f">crowd_chart</i>(df, groups={<i class="s">&quot;Role&quot;</i>: <i class="s">&quot;role&quot;</i>, <i class="s">&quot;Age&quot;</i>: <i class="s">&quot;age&quot;</i>, <i class="s">&quot;Site&quot;</i>: <i class="s">&quot;site&quot;</i>})</template></a>
 <a class="tile c2" id="mosaic_chart" href="charts/mosaic_chart.html" data-category="2"><img src="thumbnails/mosaic_chart.jpg" alt="" width="520" height="520" loading="lazy"><span>mosaic_chart</span><template><i class="k">import</i> pandas <i class="k">as</i> pd
 <i class="k">import</i> ddplot
 

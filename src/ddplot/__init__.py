@@ -31,6 +31,7 @@ if TYPE_CHECKING:  # for IDEs and type checkers; at run time they load lazily
     from .charts.circle_packing import circle_packing as circle_packing
     from .charts.create_bundesland_flag import create_bundesland_flag as create_bundesland_flag
     from .charts.create_flag import create_flag as create_flag
+    from .charts.crowd_chart import crowd_chart as crowd_chart
     from .charts.density_plot import density_plot as density_plot
     from .charts.donut_race import donut_race as donut_race
     from .charts.dumbbell_chart import dumbbell_chart as dumbbell_chart
@@ -100,6 +101,7 @@ _FUNCTIONS = {
     "circle_packing": "circle_packing",
     "create_bundesland_flag": "create_bundesland_flag",
     "create_flag": "create_flag",
+    "crowd_chart": "crowd_chart",
     "density_plot": "density_plot",
     "donut_race": "donut_race",
     "dumbbell_chart": "dumbbell_chart",

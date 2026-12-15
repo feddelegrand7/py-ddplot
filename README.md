@@ -37,7 +37,7 @@ ddplot needs `numpy` and `pandas`.
 |---|---|
 | Bars, lines and points | `bar_chart`, `horz_bar_chart`, `lollipop_chart`, `horz_lollipop`, `line_chart`, `area_chart`, `area_band`, `stacked_area_chart`, `anim_line_chart`, `scatter_plot`, `pie_chart`, `histogram`, `animated_histogram` |
 | Distributions | `box_plot`, `violin_plot`, `density_plot`, `ridgeline_plot`, `beeswarm_plot`, `hexbin_plot` |
-| Parts of a whole | `treemap_chart`, `sunburst_chart`, `circle_packing`, `waffle_chart`, `mosaic_chart`, `funnel_chart`, `waterfall_chart`, `parliament_chart` |
+| Parts of a whole | `treemap_chart`, `sunburst_chart`, `circle_packing`, `waffle_chart`, `crowd_chart`, `mosaic_chart`, `funnel_chart`, `waterfall_chart`, `parliament_chart` |
 | Comparisons and rankings | `dumbbell_chart`, `slope_chart`, `bump_chart`, `radar_chart`, `radial_bar_chart`, `rose_chart`, `likert_chart`, `bullet_chart`, `heatmap_chart`, `pulse_grid` |
 | Time | `calendar_heatmap`, `candlestick_chart`, `gantt_chart`, `streamgraph` |
 | Flows and networks | `sankey_diagram`, `chord_diagram`, `network_graph` |
